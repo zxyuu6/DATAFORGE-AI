@@ -1,4 +1,5 @@
 import os
+import secrets
 from pathlib import Path
 from pydantic_settings import BaseSettings
 
@@ -15,7 +16,7 @@ class Settings(BaseSettings):
     REPORTS_DIR: Path = STORAGE_DIR / "reports"
 
     # Security & Auth
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "dataforge-ai-super-secret-jwt-key-2026-production-ready")
+    SECRET_KEY: str = os.getenv("SECRET_KEY") or secrets.token_urlsafe(32)
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     

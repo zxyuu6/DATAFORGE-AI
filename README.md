@@ -7,7 +7,16 @@ DATAFORGE AI is an AI-powered Business Intelligence platform designed to ingest,
 
 ## 🚀 Quickstart
 
-### 1. Backend Setup
+### 1. Environment Setup
+Copy the example environment file and set unique values before starting the stack:
+```bash
+cp .env.example .env
+```
+
+Required variables include `SECRET_KEY`, `POSTGRES_PASSWORD`, and, for demo seed accounts,
+`ADMIN_PASSWORD` and `DEMO_ANALYST_PASSWORD`.
+
+### 2. Backend Setup
 ```bash
 cd backend
 # Create virtual environment (optional)
@@ -26,7 +35,7 @@ python app/main.py
 Backend API will be running at `http://localhost:8000`.  
 Interactive Swagger API documentation is available at `http://localhost:8000/api/v1/docs`.
 
-### 2. Frontend Setup
+### 3. Frontend Setup
 ```bash
 cd frontend
 # Install dependencies
@@ -39,13 +48,6 @@ Frontend interface will be live at `http://localhost:3000`.
 
 ---
 
-## 🔑 Default Seeded Accounts (1-Click Demo Login)
-| Role | Email | Password | Access Level |
-|---|---|---|---|
-| **System Admin** | `admin@dataforge.ai` | `Admin@DataForge2026!` | Admin Central Operations, Public Dataset Curation, Moderation |
-| **Data Analyst** | `analyst@dataforge.ai` | `Analyst@DataForge2026!` | Personal Workspace, Upload Ingestion, AI Queries, Dashboards |
-
----
 
 ## 🧭 Monorepo Structure
 - `frontend/`: Next.js 14 (App Router), TypeScript, Tailwind CSS, Lucide icons, Apache ECharts.

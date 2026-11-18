@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
-import { ArrowRight, Lock, Mail, ShieldAlert, Sparkles, UserCheck } from 'lucide-react';
+import { ArrowRight, Lock, Mail, ShieldAlert, Sparkles } from 'lucide-react';
 
 export default function LoginPage() {
   const { login, isLoading } = useAuth();
@@ -19,12 +19,6 @@ export default function LoginPage() {
     } catch (err: any) {
       setError(err.message || 'Failed to authenticate. Please check credentials.');
     }
-  };
-
-  const fillQuickCredentials = (demoEmail: string, demoPass: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError(null);
   };
 
   return (
@@ -45,31 +39,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Quick Demo Fill Buttons */}
-        <div className="mb-6 p-3 rounded-xl bg-graphite-850 border border-graphite-700/60">
-          <p className="text-[10px] uppercase font-bold tracking-wider text-graphite-400 mb-2 flex items-center gap-1.5">
-            <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
-            Quick Demo Accounts (1-Click)
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => fillQuickCredentials('admin@dataforge.ai', 'Admin@DataForge2026!')}
-              className="px-2.5 py-1.5 rounded-lg bg-graphite-800 hover:bg-graphite-700 text-left border border-graphite-700 text-[11px] text-warm-50 transition-colors"
-            >
-              <div className="font-semibold text-emerald-400">System Admin</div>
-              <div className="text-[10px] text-graphite-400">Full Platform Access</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => fillQuickCredentials('analyst@dataforge.ai', 'Analyst@DataForge2026!')}
-              className="px-2.5 py-1.5 rounded-lg bg-graphite-800 hover:bg-graphite-700 text-left border border-graphite-700 text-[11px] text-warm-50 transition-colors"
-            >
-              <div className="font-semibold text-cyan-400">Data Analyst</div>
-              <div className="text-[10px] text-graphite-400">Standard User Flow</div>
-            </button>
-          </div>
-        </div>
 
         {/* Error Alert */}
         {error && (

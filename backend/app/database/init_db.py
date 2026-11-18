@@ -1,4 +1,5 @@
 import json
+import os
 from sqlalchemy.orm import Session
 from app.database.session import engine, Base, SessionLocal
 from app.core.security import get_password_hash
@@ -13,12 +14,14 @@ def init_db():
     db = SessionLocal()
     try:
         # 1. Create Default Admin
-        admin = db.query(User).filter(User.email == "admin@dataforge.ai").first()
-        if not admin:
+        admin_email = os.getenv("ADMIN_EMAIL", "admin@dataforge.ai")
+        admin_password = os.getenv("ADMIN_PASSWORD")
+        admin = db.query(User).filter(User.email == admin_email).first()
+        if not admin and admin_password:
             admin = User(
                 name="DATAFORGE System Admin",
-                email="admin@dataforge.ai",
-                password_hash=get_password_hash("Admin@DataForge2026!"),
+                email=admin_email,
+                password_hash=get_password_hash(admin_password),
                 role=UserRole.ADMIN
             )
             db.add(admin)
@@ -30,15 +33,17 @@ def init_db():
                 description="Workspace for platform administration, public datasets, and moderation."
             )
             db.add(admin_ws)
-            print("Default admin created: admin@dataforge.ai / Admin@DataForge2026!")
+            print(f"Configured admin created: {admin_email}")
 
         # 2. Create Default Demo Analyst User
-        demo_user = db.query(User).filter(User.email == "analyst@dataforge.ai").first()
-        if not demo_user:
+        demo_email = os.getenv("DEMO_ANALYST_EMAIL", "analyst@dataforge.ai")
+        demo_password = os.getenv("DEMO_ANALYST_PASSWORD")
+        demo_user = db.query(User).filter(User.email == demo_email).first()
+        if not demo_user and demo_password:
             demo_user = User(
                 name="Arya Data Analyst",
-                email="analyst@dataforge.ai",
-                password_hash=get_password_hash("Analyst@DataForge2026!"),
+                email=demo_email,
+                password_hash=get_password_hash(demo_password),
                 role=UserRole.USER
             )
             db.add(demo_user)
@@ -50,7 +55,7 @@ def init_db():
                 description="Primary workspace for sales, revenue forecasting, and inventory analytics."
             )
             db.add(analyst_ws)
-            print("Default analyst user created: analyst@dataforge.ai / Analyst@DataForge2026!")
+            print(f"Configured demo analyst created: {demo_email}")
 
         # 3. Seed Gallery Categories
         categories = [
